@@ -4,8 +4,11 @@
   "description": "MCP server with Google OAuth and HTTP transport",
   "main": "mcp_server.js",
   "scripts": {
-    "start": "node mcp_server.js",
-    "api": "node external_api.js"
+    "start": "node mcp_server.js http",
+    "start:http": "node mcp_server.js http",
+    "start:stdio": "node mcp_server.js stdio",
+    "start:ws": "node mcp_server.js websocket",
+    "api": "node Data/external_api.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^0.6.0",
@@ -15,6 +18,7 @@
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
     "googleapis": "^126.0.1",
+    "ws": "^8.18.3",
     "zod": "^3.22.4"
   }
 }

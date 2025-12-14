@@ -1,0 +1,125 @@
+[2025-12-12T04:53:02.364Z] [INFO] Starting server in http mode...
+[2025-12-12T04:53:02.525Z] [INFO] MCP Server running on http://localhost:3000 with SSE
+[2025-12-12T04:53:02.574Z] [INFO] Auth endpoint: http://localhost:3000/auth/login
+[2025-12-12T04:54:51.046Z] [INFO] Starting server in http mode...
+[2025-12-12T04:56:44.830Z] [INFO] Starting server in http mode...
+[2025-12-12T04:56:44.920Z] [INFO] MCP Server running on http://localhost:3000 with SSE
+[2025-12-12T04:56:44.923Z] [INFO] Auth endpoint: http://localhost:3000/auth/login
+[2025-12-12T04:58:01.113Z] [INFO] POST /sse
+[2025-12-12T04:58:01.353Z] [INFO] GET /sse
+[2025-12-12T04:58:01.616Z] [INFO] POST /messages?sessionId=5b2dfa61-c734-4ca8-9e44-ab437254da00
+[2025-12-12T04:58:01.956Z] [INFO] POST /messages?sessionId=5b2dfa61-c734-4ca8-9e44-ab437254da00
+[2025-12-12T04:58:02.073Z] [INFO] POST /messages?sessionId=5b2dfa61-c734-4ca8-9e44-ab437254da00
+[2025-12-12T04:58:04.266Z] [INFO] POST /sse
+[2025-12-12T04:58:04.302Z] [INFO] GET /sse
+[2025-12-12T04:58:04.308Z] [INFO] POST /messages?sessionId=e0d02bfa-2828-4cd5-9573-8486f09190fa
+[2025-12-12T04:58:04.319Z] [INFO] POST /messages?sessionId=e0d02bfa-2828-4cd5-9573-8486f09190fa
+[2025-12-12T04:58:04.333Z] [INFO] POST /messages?sessionId=e0d02bfa-2828-4cd5-9573-8486f09190fa
+[2025-12-12T04:58:26.424Z] [INFO] POST /messages?sessionId=e0d02bfa-2828-4cd5-9573-8486f09190fa
+[2025-12-12T04:58:38.440Z] [INFO] POST /messages?sessionId=e0d02bfa-2828-4cd5-9573-8486f09190fa
+[2025-12-12T04:58:47.854Z] [INFO] GET /auth/login
+[2025-12-12T04:58:49.080Z] [INFO] GET /auth/google/callback?code=4%2F0ATX87lP4St42tDQjVNBR8E8TE1hZkN3elkSHyR4cV1WZB8k5cUFO-smXYx23FT-bQdDilw&scope=email+profile+openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email&authuser=0&prompt=none
+[2025-12-12T04:59:25.453Z] [INFO] POST /messages?sessionId=e0d02bfa-2828-4cd5-9573-8486f09190fa
+[2025-12-12T04:59:25.972Z] [INFO] [API] GET /employees
+[2025-12-12T05:04:43.802Z] [INFO] Starting server in stdio mode...
+[2025-12-12T05:10:18.198Z] [INFO] Starting server in stdio mode...
+[2025-12-12T05:35:45.531Z] [INFO] Starting server in stdio mode...
+[2025-12-12T05:35:45.531Z] [INFO] Starting server in stdio mode...
+[2025-12-12T05:44:27.210Z] [INFO] Starting server in stdio mode...
+[2025-12-12T06:09:26.928Z] [INFO] Starting server in stdio mode...
+[2025-12-12T06:09:27.045Z] [INFO] Auth Listener running on http://localhost:3000 (Stdio mode)
+[2025-12-12T06:52:09.088Z] [INFO] Starting server in stdio mode...
+[2025-12-12T06:52:09.170Z] [INFO] Auth Listener running on http://localhost:3000 (Stdio mode)
+[2025-12-12T07:07:50.869Z] [INFO] Starting server in stdio mode...
+[2025-12-12T07:07:50.951Z] [INFO] Auth Listener running on http://localhost:3000 (Stdio mode)
+[2025-12-12T07:25:18.196Z] [INFO] [API] GET /
+[2025-12-12T07:25:26.119Z] [INFO] [API] GET /employees
+[2025-12-12T07:25:26.751Z] [INFO] [API] GET /favicon.ico
+[2025-12-12T07:35:27.863Z] [INFO] Starting server in stdio mode...
+[2025-12-12T07:35:27.968Z] [INFO] Auth Listener running on http://localhost:3000 (Stdio mode)
+[2025-12-12T07:36:05.974Z] [INFO] Starting server in stdio mode...
+[2025-12-12T07:36:06.318Z] [INFO] Auth Listener running on http://localhost:3000 (Stdio mode)
+[2025-12-12T07:38:17.448Z] [INFO] GET /auth/google/callback?code=4%2F0ATX87lN72FTRa2eeeI2sdPLCFvv2ysPoY5sRIE6Uc497qSlm6yOPrvVWvvOvtFK1FyOe-Q&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+openid&authuser=0&prompt=none
+[2025-12-12T07:38:19.345Z] [INFO] GET /favicon.ico
+[2025-12-12T07:39:00.842Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-12T07:39:00.876Z] [INFO] [API] GET /employees
+[2025-12-12T07:40:22.916Z] [INFO] Executing tool: add_employee with args: {"name":"vignesh N","position":"developer","email":"vignesh@gmail.com"}
+[2025-12-12T07:40:22.972Z] [INFO] [API] POST /employees
+[2025-12-12T07:40:38.277Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-12T07:40:38.284Z] [INFO] [API] GET /employees
+[2025-12-12T07:40:58.571Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-12T07:40:58.578Z] [INFO] [API] GET /employees
+[2025-12-12T07:41:38.071Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-12T07:41:38.077Z] [INFO] [API] GET /employees
+[2025-12-12T07:42:48.807Z] [INFO] Starting server in stdio mode...
+[2025-12-12T07:42:48.863Z] [INFO] Auth Listener running on http://localhost:3000 (Stdio mode)
+[2025-12-12T07:43:03.884Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-12T07:43:04.008Z] [INFO] [API] GET /employees
+[2025-12-12T07:48:52.593Z] [INFO] Starting server in stdio mode...
+[2025-12-12T07:50:53.189Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-12T07:50:53.324Z] [INFO] [API] GET /employees
+[2025-12-12T07:53:27.051Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-12T07:53:27.155Z] [INFO] [API] GET /employees
+[2025-12-12T07:56:06.669Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-12T07:56:06.813Z] [INFO] [API] GET /employees
+[2025-12-12T07:59:55.886Z] [INFO] Starting server in stdio mode...
+[2025-12-12T07:59:55.959Z] [INFO] Auth Listener running on http://localhost:3000 (Stdio mode)
+[2025-12-12T08:03:42.480Z] [INFO] GET /auth/google/callback?code=4%2F0ATX87lO9r1mPG5JsRMq-CTYM2r1J7WPPpwOvjwiLYyWvE7otidkwVhcjlf8-FAw2IAsJiQ&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email&authuser=0&prompt=none
+[2025-12-12T08:05:00.528Z] [INFO] Starting server in http mode...
+[2025-12-12T08:07:06.264Z] [INFO] Starting server in http mode...
+[2025-12-12T08:09:14.519Z] [INFO] Starting server in http mode...
+[2025-12-12T08:12:14.235Z] [INFO] Starting server in http mode...
+[2025-12-12T08:17:49.301Z] [INFO] Starting server in http mode...
+[2025-12-12T08:21:31.726Z] [INFO] Starting server in http mode...
+[2025-12-12T08:21:31.807Z] [INFO] MCP Server running on http://localhost:3000 with SSE
+[2025-12-12T08:21:31.809Z] [INFO] Auth endpoint: http://localhost:3000/auth/login
+[2025-12-12T08:22:56.961Z] [INFO] POST /sse
+[2025-12-12T08:22:57.284Z] [INFO] GET /sse
+[2025-12-12T08:22:57.345Z] [INFO] POST /messages?sessionId=b817644b-f92c-4a62-ba25-ef8add64924a
+[2025-12-12T08:22:57.648Z] [INFO] POST /messages?sessionId=b817644b-f92c-4a62-ba25-ef8add64924a
+[2025-12-12T08:22:57.690Z] [INFO] POST /messages?sessionId=b817644b-f92c-4a62-ba25-ef8add64924a
+[2025-12-12T08:22:59.485Z] [INFO] POST /sse
+[2025-12-12T08:22:59.541Z] [INFO] GET /sse
+[2025-12-12T08:22:59.552Z] [INFO] POST /messages?sessionId=13976767-ac23-429d-afde-00b3e54a5413
+[2025-12-12T08:22:59.568Z] [INFO] POST /messages?sessionId=13976767-ac23-429d-afde-00b3e54a5413
+[2025-12-12T08:22:59.587Z] [INFO] POST /messages?sessionId=13976767-ac23-429d-afde-00b3e54a5413
+[2025-12-12T08:23:13.900Z] [INFO] POST /messages?sessionId=13976767-ac23-429d-afde-00b3e54a5413
+[2025-12-12T08:23:25.603Z] [INFO] GET /auth/google/callback?code=4%2F0ATX87lNYRfX_cib-mfirpQiXcqV2lK6RBS2SlwiFOMMHf3CM-OT60R2V09oJRy44mSzBIA&scope=email+profile+openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email&authuser=0&prompt=none
+[2025-12-12T08:23:36.008Z] [INFO] POST /messages?sessionId=13976767-ac23-429d-afde-00b3e54a5413
+[2025-12-12T08:23:36.011Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-12T08:23:36.219Z] [INFO] [API] GET /employees
+[2025-12-12T08:24:40.979Z] [INFO] Starting server in stdio mode...
+[2025-12-12T08:24:54.819Z] [INFO] Starting server in stdio mode...
+[2025-12-12T08:26:31.356Z] [INFO] Starting server in stdio mode...
+[2025-12-12T08:26:31.492Z] [INFO] Auth Listener running on http://localhost:3000 (Stdio mode)
+[2025-12-12T08:27:07.882Z] [INFO] GET /auth/google/callback?code=4%2F0ATX87lPe3RFypogbGpuVlzRZkNEIZY3RlTApkREMCZ108CKwqZ2Xudd74ljGOewio2PmRg&scope=email+profile+openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email&authuser=0&prompt=none
+[2025-12-12T08:27:20.949Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-12T08:27:21.056Z] [INFO] [API] GET /employees
+[2025-12-13T06:11:39.593Z] [INFO] Starting server in stdio mode...
+[2025-12-13T06:11:39.738Z] [INFO] Auth Listener running on http://localhost:3000 (Stdio mode)
+[2025-12-13T14:08:49.854Z] [INFO] Starting server in stdio mode...
+[2025-12-13T14:08:50.021Z] [INFO] Auth Listener running on http://localhost:3000 (Stdio mode)
+[2025-12-14T14:25:29.127Z] [INFO] Starting server in stdio mode...
+[2025-12-14T14:25:29.349Z] [INFO] Auth Listener running on http://localhost:3000 (Stdio mode)
+[2025-12-14T14:32:59.868Z] [INFO] Starting server in websocket mode...
+[2025-12-14T14:33:00.665Z] [INFO] WebSocket stub started on port 30001
+[2025-12-14T14:37:17.055Z] [INFO] GET /auth/google/callback?code=4%2F0ATX87lPkamS9c5LXbBikpGGX2snRNCt1Kk-G7hN-N9x0yK9LVBAmfqmaaoOya_UJo7XJPg&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile&authuser=0&prompt=none
+[2025-12-14T14:37:22.854Z] [INFO] GET /favicon.ico
+[2025-12-14T14:37:34.484Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-14T14:37:34.862Z] [INFO] [API] GET /employees
+[2025-12-14T14:40:00.672Z] [INFO] Starting server in http mode...
+[2025-12-14T14:43:04.946Z] [INFO] Starting server in http mode...
+[2025-12-14T14:48:51.831Z] [INFO] Starting server in http mode...
+[2025-12-14T14:51:17.006Z] [INFO] Starting server in http mode...
+[2025-12-14T14:51:17.293Z] [INFO] MCP Server running on http://localhost:3000 with SSE
+[2025-12-14T14:51:17.295Z] [INFO] Auth endpoint: http://localhost:3000/auth/login
+[2025-12-14T14:53:02.099Z] [INFO] POST /sse
+[2025-12-14T14:53:02.643Z] [INFO] GET /sse
+[2025-12-14T14:53:02.788Z] [INFO] POST /messages?sessionId=80183bb4-2f65-47b8-b77a-ea63c318850e
+[2025-12-14T14:53:04.946Z] [INFO] POST /messages?sessionId=80183bb4-2f65-47b8-b77a-ea63c318850e
+[2025-12-14T14:53:05.379Z] [INFO] POST /messages?sessionId=80183bb4-2f65-47b8-b77a-ea63c318850e
+[2025-12-14T14:53:41.393Z] [INFO] POST /messages?sessionId=80183bb4-2f65-47b8-b77a-ea63c318850e
+[2025-12-14T14:53:58.574Z] [INFO] GET /auth/google/callback?code=4%2F0ATX87lNMXeLZkTFc6ZLrkNL0xMuong9heEuor-Q8MiSCR1IeJiA6NYM0yx2-BjuviL333A&scope=email+profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+openid&authuser=0&prompt=none
+[2025-12-14T14:54:08.946Z] [INFO] POST /messages?sessionId=80183bb4-2f65-47b8-b77a-ea63c318850e
+[2025-12-14T14:54:08.956Z] [INFO] Executing tool: list_employees with args: {}
+[2025-12-14T14:54:09.503Z] [INFO] [API] GET /employees

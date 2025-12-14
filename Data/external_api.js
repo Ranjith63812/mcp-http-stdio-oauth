@@ -8,9 +8,15 @@ const path = require('path');
 const app = express();
 const PORT = 3001;
 const DATA_FILE = path.join(__dirname, 'employees.json');
+const logger = require('../Logs/logger');
 
 app.use(cors());
 app.use(bodyParser.json());
+
+app.use((req, res, next) => {
+    logger.info(`[API] ${req.method} ${req.url}`);
+    next();
+});
 
 // Helper to read data
 const readData = () => {

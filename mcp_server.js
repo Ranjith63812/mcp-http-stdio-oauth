@@ -1,42 +1,41 @@
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+const fs = require('fs');
+
+
+
 const express = require('express');
 const cors = require('cors');
-const bodyParser = require('body-parser');
-const { google } = require('googleapis');
 const { Server } = require('@modelcontextprotocol/sdk/server/index.js');
-const { SSEServerTransport } = require('@modelcontextprotocol/sdk/server/sse.js');
-// Adjust path for types if needed, trying direct dist path
-const { ListToolsRequestSchema, CallToolRequestSchema } = require('@modelcontextprotocol/sdk/types.js'); // check if this works, else use dist/types.js
-const apiClient = require('./api_client');
+const { ListToolsRequestSchema, CallToolRequestSchema } = require('@modelcontextprotocol/sdk/types.js');
 const z = require('zod');
+
+// Imports from new structure
+const apiClient = require('./api_client');
+const { oauth2Client, generateAuthUrl, handleCallback, isAuthenticated, logout } = require('./OAuth/googleHandler');
+const { ensureAuthenticated } = require('./Middleware/authMiddleware');
+const logger = require('./Logs/logger');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use((req, res, next) => {
+    logger.info(`${req.method} ${req.url}`);
+    next();
+});
+
 app.use(cors());
-// app.use(bodyParser.json()); // Conflict with MCP SDK getRawBody
 
-// Google OAuth Setup (Same as before)
-const oauth2Client = new google.auth.OAuth2(
-    process.env.GOOGLE_CLIENT_ID,
-    process.env.GOOGLE_CLIENT_SECRET,
-    process.env.GOOGLE_REDIRECT_URI
-);
-
-let userSession = null;
-
+// --- OAuth Routes ---
 app.get('/auth/login', (req, res) => {
-    const scopes = ['https://www.googleapis.com/auth/userinfo.profile', 'https://www.googleapis.com/auth/userinfo.email'];
-    const url = oauth2Client.generateAuthUrl({ access_type: 'offline', scope: scopes });
+    const url = generateAuthUrl();
     res.redirect(url);
 });
 
 app.get('/auth/google/callback', async (req, res) => {
     const { code } = req.query;
     try {
-        const { tokens } = await oauth2Client.getToken(code);
-        oauth2Client.setCredentials(tokens);
-        userSession = tokens;
+        await handleCallback(code);
         res.send('Authentication successful! You can now use the MCP tools.');
     } catch (error) {
         console.error('Error during authentication', error);
@@ -44,71 +43,35 @@ app.get('/auth/google/callback', async (req, res) => {
     }
 });
 
-// MCP Server Setup using low-level Server class
+// --- MCP Server Setup ---
 const server = new Server(
     { name: "Employee Manager", version: "1.0.0" },
     { capabilities: { tools: {} } }
 );
 
-const ensureAuthenticated = () => {
-    if (!userSession) {
-        throw new Error("Authentication required. Please visit http://localhost:3000/auth/login");
-    }
-};
+const { TOOLS } = require('./Tools/definitions');
 
-// Tool Definitions
-const TOOLS = [
-    {
-        name: "list_employees",
-        description: "List all employees",
-        inputSchema: { type: "object", properties: {} }
-    },
-    {
-        name: "add_employee",
-        description: "Add a new employee",
-        inputSchema: {
-            type: "object",
-            properties: {
-                name: { type: "string" },
-                position: { type: "string" },
-                email: { type: "string" }
-            },
-            required: ["name", "position", "email"]
-        }
-    },
-    {
-        name: "update_employee",
-        description: "Update an existing employee",
-        inputSchema: {
-            type: "object",
-            properties: {
-                id: { type: "string" },
-                name: { type: "string" },
-                position: { type: "string" },
-                email: { type: "string" }
-            },
-            required: ["id"]
-        }
-    },
-    {
-        name: "delete_employee",
-        description: "Delete an employee by ID",
-        inputSchema: {
-            type: "object",
-            properties: { id: { type: "string" } },
-            required: ["id"]
-        }
-    }
-];
-
-// Handlers
+// --- Handlers ---
 server.setRequestHandler(ListToolsRequestSchema, async () => {
     return { tools: TOOLS };
 });
 
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
-    ensureAuthenticated();
     const { name, arguments: args } = request.params;
+
+    // Check authentication manually here to return a helpful message instead of throwing
+    if (name !== 'logout' && !isAuthenticated()) {
+        const loginUrl = generateAuthUrl();
+        return {
+            content: [{
+                type: "text",
+                text: `Authentication Required.\n\nPlease sign in using this link:\n${loginUrl}\n\nOnce authenticated, please try your request again.`
+            }],
+            isError: true
+        };
+    }
+
+    logger.info(`Executing tool: ${name} with args: ${JSON.stringify(args)}`);
 
     try {
         let result;
@@ -129,10 +92,15 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
                 await apiClient.deleteEmployee(args.id);
                 return { content: [{ type: "text", text: `Employee ${args.id} deleted successfully.` }] };
 
+            case "logout":
+                logout();
+                return { content: [{ type: "text", text: "Logged out successfully. Credentials cleared." }] };
+
             default:
                 throw new Error(`Unknown tool: ${name}`);
         }
     } catch (error) {
+        logger.error(`Tool execution failed: ${error.message}`);
         return {
             content: [{ type: "text", text: `Error: ${error.message}` }],
             isError: true
@@ -140,22 +108,49 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     }
 });
 
-let transport;
+// --- Transport Setup ---
+const args = process.argv.slice(2);
+const mode = args[0] || 'http';
 
-app.get('/sse', async (req, res) => {
-    transport = new SSEServerTransport("/messages", res);
-    await server.connect(transport);
-});
+logger.info(`Starting server in ${mode} mode...`);
 
-app.post('/messages', async (req, res) => {
-    if (transport) {
-        await transport.handlePostMessage(req, res);
-    } else {
-        res.status(404).json({ error: "Session not found" });
-    }
-});
+// Imports for transports
+// Imports for transports
+const { setupStdio } = require('./Transport/stdioTransport');
+const { setupWebSocket } = require('./Transport/websocketTransport');
+const { setupHttp } = require('./Transport/httpTransport');
 
-app.listen(PORT, () => {
-    console.log(`MCP Server running on http://localhost:${PORT}`);
-    console.log(`Auth endpoint: http://localhost:${PORT}/auth/login`);
-});
+switch (mode) {
+    case 'http':
+        setupHttp(app, server);
+        app.listen(PORT, () => {
+            logger.info(`MCP Server running on http://localhost:${PORT} with SSE`);
+            logger.info(`Auth endpoint: http://localhost:${PORT}/auth/login`);
+        });
+        break;
+
+    case 'stdio':
+        // Start Stdio transport for MCP communication
+        setupStdio(server).catch(err => logger.error("Stdio setup failed: " + err));
+
+        // *ALSO* start HTTP server to handle OAuth Callbacks (port 3000)
+        // This ensures that when the user clicks the login link, there is something listening to receive the token.
+        app.listen(PORT, () => {
+            logger.info(`Auth Listener running on http://localhost:${PORT} (Stdio mode)`);
+        });
+        break;
+
+    case 'websocket':
+        // For WebSocket, we might want to attach to the HTTP server or run standalone.
+        // For simplicity reusing the existing WebSocket setup which starts its own server
+        // but note: wsServer.js currently just echoes. It needs to be connected to the MCP server object
+        // similar to how SSEServerTransport is. 
+        // For now, executing the existing logic (stubbed).
+        setupWebSocket(PORT + 1);
+        logger.info(`WebSocket stub started on port ${PORT + 1}`);
+        break;
+
+    default:
+        logger.error(`Unknown mode: ${mode}. Use 'http', 'stdio', or 'websocket'.`);
+        process.exit(1);
+}

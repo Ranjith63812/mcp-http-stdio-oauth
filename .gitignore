@@ -1,4 +1,6 @@
 node_modules/
 .env
-windsurf_config.json
+http_config.json
+stdio_config.json
+tokens.json
 employees.json
